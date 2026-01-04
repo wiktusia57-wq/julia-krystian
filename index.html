@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julia & Krystian - Zapraszamy na Ślub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- USTAWIENIA OGÓLNE I KOLORY --- */
+        :root {
+            --primary-color: #800020; /* Bordowy / Burgundy */
+            --primary-hover: #5a0016;
+            --bg-color: #F9F7F2;      /* Złamana biel/Kremowy */
+            --text-color: #4A4A4A;    /* Ciemnoszary */
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+        }
+
+        /* --- NAWIGACJA --- */
+        nav {
+            background-color: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin: 0 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- SEKCJA HERO --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- SEKCJE --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .locations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* --- WYSZUKIWARKA STOLIKÓW --- */
+        .table-search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        #guest-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: inherit;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        #table-result {
+            margin-top: 20px;
+            display: none;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- STOPKA --- */
+        footer {
+            background-color: #2c2c2c;
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .locations { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#hero">Start</a>
+        <a href="#details">Gdzie i Kiedy</a>
+        <a href="#tables" style="display: none;">Znajdź Stolik</a>
+        <a href="#rsvp">Potwierdzenie</a>
+        <a href="#info">Informacje</a>
+		<a href="#vendors">Usługodawcy</a>
+		<a href="#photos">Galeria</a>
+        <a href="#contact">Kontakt</a>
+    </nav>
+
+    <header id="hero" class="hero">
+        <p>Pobieramy się!</p>
+        <h1>Julia & Krystian</h1>
+        <p>31 Grudnia 2026</p>
+    </header>
+
+    <section id="details" class="section">
+        <h2 class="section-title">Gdzie i Kiedy</h2>
+        <div class="locations">
+            <div class="card">
+                <h3>Ślub</h3>
+                <p><strong>Godzina 14:00</strong></p>
+                <p>Kościół pw. św. Marii Magdaleny</p>
+                <p>ul. Trakt Węgierski 18, 38-450 Dukla</p>
+                <a href="https://maps.app.goo.gl/ZBdqdBb94ohJyJDt8" target="_blank" class="btn">Mapa</a>
+            </div>
+            <div class="card">
+                <h3>Wesele</h3>
+                <p><strong>Godzina 15:00</strong></p>
+                <p>Jaś Wędrowniczek</p>
+                <p>ul. Bieleckiego 8, Rymanów</p>
+                <a href="https://maps.app.goo.gl/QGZecitEs28X4cHQA" target="_blank" class="btn">Mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tables" class="section" style="background-color: #f2efe9; display: none;">
+        <h2 class="section-title">Twój Stolik</h2>
+        <p style="margin-bottom: 25px;">Wpisz swoje imię i nazwisko, aby sprawdzić, gdzie siedzisz:</p>
+        <div class="table-search-container">
+            <input type="text" id="guest-input" placeholder="Np. Jan Kowalski" oninput="searchTable()">
+            <div id="table-result">
+                <small>Twój numer stolika to:</small>
+                <div id="table-number" style="font-size: 3rem; font-weight: bold;">-</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rsvp" class="section">
+        <h2 class="section-title">Potwierdzenie</h2>
+        <p>Będzie nam niezmiernie miło, jeśli potwierdzicie swoją obecność do 1 listopada 2025 roku.</p>
+        <p style="margin-top: 20px;">Kliknij poniżej, aby otworzyć formularz:</p>
+        <a href="https://forms.gle/HJLPzkZZjoW7Gyj46" target="_blank" class="btn">Wypełnij formularz RSVP</a>
+    </section>
+
+    <section id="info" class="section" style="background-color: #fff;">
+        <h2 class="section-title">Sprawy Organizacyjne</h2>
+        
+        <div class="locations">
+            <div class="card">
+                <h3>Prezenty</h3>
+                <p>Zamiast kwiatów ucieszą nas <strong>zdrapki Lotto</strong> – może to właśnie z Wami wygramy miliony!</p>
+                <p style="margin-top: 10px;">Jeśli chcecie nas obdarować czymś więcej, będziemy wdzięczni za wkład do "koperty marzeń".</p>
+            </div>
+
+            <div class="card">
+                <h3>Transport</h3>
+                <p><strong>Dojazd:</strong> Zapewniamy transport z domów Państwa Młodych do kościoła, a następnie na salę weselną.</p>
+                <p style="margin-top: 10px;">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            </div>
+			
+			<div class="card">
+                <h3>Parkingi</h3>
+                <p><strong>Pod Kościołem</strong> Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                <p style="margin-top: 10px;"><strong>Pod salą weselną</strong> Lorem Ipsum is simply dummy text of the printing and typesetting industry. </p>
+            </div>
+			
+            <div class="card">
+                <h3>Sala zabaw</h3>
+                <p>Sala weselna zapewnia salę zabaw dla najmlodszych</p>
+                <p style="margin-top: 10px;">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+            </div>		
+    </section>
+	
+<section id="vendors" class="section">
+        <h2 class="section-title">Nasi Usługodawcy</h2>
+        <p style="margin-bottom: 30px; font-style: italic;">Ludzie, którzy pomagają nam spełnić marzenia:</p>
+        
+        <div class="locations">
+            <div class="card">
+                <h3>Fotograf</h3>
+                <p><strong>Photography</strong></p>
+                <a href="#" target="_blank" class="btn">Zobacz portfolio</a>
+            </div>
+
+            <div class="card">
+                <h3>Tort & Słodkości</h3>
+                <p><strong>My Sweet Life Słodkie Dekoracje Basi - Barbara Buda</strong></p>
+                <a href="https://www.facebook.com/barbarabuda2002?locale=pl_PL" target="_blank" 
+				class="btn">Facebook</a>
+            </div>
+
+            <div class="card">
+                <h3>Dekoracje</h3>
+                <p><strong>Dekoratorka</strong></p>
+                <a href="#" target="_blank" class="btn">Instagram</a>
+            </div>
+
+            <div class="card">
+                <h3>Muzyka</h3>
+                <p><strong>DJ Baca</strong></p>
+                <a href="https://djbaca.pl" target="_blank" class="btn">Zobacz stronę</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="photos" class="section">
+        <div style="background: var(--white); padding: 60px 20px; border: 1px solid var(--primary-color); border-radius: 8px; box-shadow: 0 10px 30px rgba(166, 139, 117, 0.1);">
+            <h2 class="section-title" style="margin-bottom: 20px;">Wasze Zdjęcia i Filmy</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px auto;">
+                Wasze spojrzenie na nasz ślub jest dla nas najcenniejszą pamiątką. 
+                Będziemy wdzięczni za każde ujęcie przesłane do wspólnego albumu!
+            </p>
+            
+            <a href="https://drive.google.com/drive/folders/1H5aiX3gUl4Em3HVkdM_BZb9LyVuvTU9T?usp=sharing" target="_blank" class="btn" style="padding: 18px 50px; font-weight: 600; letter-spacing: 1px;">
+                DODAJ ZDJĘCIA NA DYSK
+            </a>
+            
+            <p style="line-height: 3; margin-top: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6;">
+                Dziękujemy, że tworzycie z nami tę historię!
+            </p>
+			
+        
+                    <h2 class="section-title" style="margin-bottom: 20px;">Nasza Galeria</h2>
+                    <p style="margin-bottom: 20px;">Tutaj po weselu pojawią się zdjęcia od naszego fotografa.</p>
+                    <a href="https://drive.google.com/drive/folders/TWOJ_LINK_DO_DYSKU" target="_blank" class="btn" style="padding: 18px 50px; font-weight: 600; letter-spacing: 1px;">
+                DOSTĘPNE PO ŚLUBIE</a>
+			</div>
+    </section>
+
+<section id="contact" class="section">
+        <h2 class="section-title">Kontakt</h2>
+        <p style="margin-bottom: 40px;">W razie jakichkolwiek pytań, jesteśmy do Waszej dyspozycji:</p>
+        
+        <div class="locations">
+            <div class="card">
+                <h3>Para Młoda</h3>
+                <p><strong>Julia:</strong> <a href="tel:+48000000000" style="color: inherit; text-decoration: none;">+48 000 000 000</a></p>
+                <p><strong>Krystian:</strong> <a href="tel:+48000000000" style="color: inherit; text-decoration: none;">+48 000 000 000</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Świadkowie</h3>
+                <p><strong>Wiktoria:</strong> <a href="tel:+48000000000" style="color: inherit; text-decoration: none;">+48 000 000 000</a></p>
+                <p><strong>Kacper:</strong> <a href="tel:+48000000000" style="color: inherit; text-decoration: none;">+48 000 000 000</a></p>
+                <p style="font-size: 0.8rem; margin-top: 10px; font-style: italic;">(Kontakt w sprawach organizacyjnych w dniu ślubu)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Julia & Krystian</h2>
+        <p>Nie możemy sie doczekać!</p>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.5;">© 2026 Strona Ślubna</p>
+    </footer>
+
+    <script>
+        // --- LISTA GOŚCI (UZUPEŁNIJ TUTAJ) ---
+        const guests = {
+            "julia belcik": 1,
+            "krystian józefowicz": 1,
+            "adam nowak": 2,
+            "ewa nowak": 2,
+            "julia nowak": 5,
+            "krystian nowak": 5
+        };
+
+        function searchTable() {
+            const input = document.getElementById('guest-input').value.toLowerCase().trim();
+            const resultDiv = document.getElementById('table-result');
+            const numberDiv = document.getElementById('table-number');
+
+            if (guests[input]) {
+                numberDiv.innerText = guests[input];
+                resultDiv.style.display = 'block';
+            } else {
+                resultDiv.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
